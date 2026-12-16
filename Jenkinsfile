@@ -4,7 +4,7 @@ pipeline {
     environment {
         EC2_HOST = '13.239.3.178'       
         EC2_USER = 'ubuntu'             
-        APP_DIR  = '~/my-app'            // Replace with your project folder on EC2
+        APP_DIR  = '~/my-app'
     }
 
     stages {
