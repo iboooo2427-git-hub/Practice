@@ -7,6 +7,6 @@ app = FastAPI()
 @app.get("/", response_class=HTMLResponse)
 def read_root():
     return """
-        <h1>Hello</h1>
-        <h2>Ibrohim</h2>
+        <h1>Hello world</h1>
+        <h2>My name is Ibrohim</h2>
     """
