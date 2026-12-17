@@ -1,0 +1,48 @@
+---
+- name: Install Git & Docker and deploy FastAPI container
+  hosts: webservers
+  become: true
+
+  tasks:
+    - name: Install Git and Docker
+      ansible.builtin.apt:
+        name:
+          - git
+          - docker.io
+        state: present
+        update_cache: true
+
+    - name: Ensure Docker service is started and enabled
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Create application directory
+      ansible.builtin.file:
+        path: /opt/my-fastapi-app
+        state: directory
+        mode: '0755'
+
+    - name: Copy application files
+      ansible.builtin.copy:
+        src: "{{ item }}"
+        dest: /opt/my-fastapi-app/
+        mode: '0644'
+      loop:
+        - ../main.py
+        - ../requirements.txt
+        - ../Dockerfile
+
+    - name: Build Docker image
+      ansible.builtin.command:
+        cmd: docker build -t my-fastapi-app:latest /opt/my-fastapi-app
+
+    - name: Remove old container if it exists
+      ansible.builtin.command:
+        cmd: docker rm -f fastapi-container
+      ignore_errors: true
+
+    - name: Run FastAPI container
+      ansible.builtin.command:
+        cmd: docker run -d --name fastapi-container --restart unless-stopped -p 8000:8000 my-fastapi-app:latest
