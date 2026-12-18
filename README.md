@@ -26,7 +26,10 @@ docker build -t my-fastapi-app . &&
 docker rm fastapi-container || true &&
 docker run -d -p 8000:8000 --name fastapi-container my-fastapi-app
 ```
-
+4. **Autorun feature**
+```bash
+bash run.sh
+```
 
 ## After running commands you can open the application locally
 
